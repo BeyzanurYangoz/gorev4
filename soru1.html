@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Soru 1 - Sayı Sıralama</title>
+    <style>
+        .sayi-kutusu { margin-top: 20px; line-height: 25px; }
+        span { display: inline-block; width: 30px; text-align: center; margin: 2px; border: 1px solid #ccc; }
+        .secili { color: red; font-weight: bold; border-color: red; }
+    </style>
+</head>
+<body>
+    <h3>1'den 99'a kadar olan sayıları for döngüsü ile yan yana Sırala</h3>
+    <button id="btnSirala" onclick="sirala()">Sırala</button>
+    <button id="btnRastgele" onclick="rastgeleSec()" disabled>Rastgele Sayı Seç</button>
+    <div id="sonuc" class="sayi-kutusu"></div>
+
+    <script>
+        function sirala() {
+            const sonucDiv = document.getElementById("sonuc");
+            sonucDiv.innerHTML = "";
+            for (let i = 1; i <= 99; i++) {
+                let span = document.createElement("span");
+                span.id = "sayi-" + i;
+                span.innerText = i;
+                sonucDiv.appendChild(span);
+                
+                if (i % 10 === 0) {
+                    sonucDiv.appendChild(document.createElement("br"));
+                }
+            }
+            document.getElementById("btnSirala").disabled = true;
+            document.getElementById("btnRastgele").disabled = false;
+        }
+
+        function rastgeleSec() {
+            const rastgele = Math.floor(Math.random() * 99) + 1;
+            const secilenSpan = document.getElementById("sayi-" + rastgele);
+            if (secilenSpan) {
+                secilenSpan.className = "secili";
+            }
+        }
+    </script>
+</body>
+</html>
